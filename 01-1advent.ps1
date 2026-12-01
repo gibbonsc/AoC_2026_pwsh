@@ -4,6 +4,9 @@
 
 #$ItemIds = Get-Content .\01example.txt
 $ItemIds = Get-Content .\01input.txt
+
+# My original solution:
+<#
 $ItemCounts = @{}
 foreach ($Id in $ItemIds) {
     $ItemCounts[$Id]++
@@ -16,3 +19,9 @@ foreach ($k in $ItemCounts.Keys) {
 $SortedTable = $CountTable | Sort-Object -Property Value
 # Write-Output ($SortedTable | Format-Table)
 Write-Output ($SortedTable[-1].Id * $SortedTable[-2].Id * $SortedTable[-3].Id)
+#>
+
+# then some reddit folks led me to a one-liner to extract the top 3!
+
+$Top3 = [int[]](($ItemIds | Group-Object | Sort-Object -Property Count)[-3..-1]).Name
+Write-Output ($Top3[0] * $Top3[1] * $Top3[2])
