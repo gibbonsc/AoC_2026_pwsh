@@ -5,7 +5,7 @@
 
 # Eric doesn't want us to share input.txt
 input.txt
-input*.txt
+*input*.txt
 
 # User-specific files & folders
 /!Downloads/
