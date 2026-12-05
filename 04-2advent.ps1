@@ -1,4 +1,4 @@
-<# AoC 2026 Day 4 part 1 #>
+<# AoC 2026 Day 4 part 2 #>
 
 Function Test-Template([int]$Len, [string]$b) {
     # initialize a template of length $Len with wildcards
