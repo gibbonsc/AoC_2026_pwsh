@@ -1,4 +1,4 @@
-<# AoC 2026 Day 5 part 1 #>
+<# AoC 2026 Day 5 part 2 #>
 
 Function Build-Expression {
     [CmdletBinding()]
@@ -38,7 +38,7 @@ Function Find-ButtonTargets {
         foreach ($State in $Found) {
             foreach ($E in $Expressions) {
                 # press that button to see what happens
-                $N = $State
+                $N = $State; [void]$N
                 $NewState = Invoke-Expression $E
                 # button does not change state if exceeds four digits
                 if ($NewState -le 9999) {
@@ -70,5 +70,6 @@ Function Find-ButtonTargets {
 #$Inp = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 $Inp = Get-Content .\05input.txt
 
-$Total = Find-ButtonTargets -Debug (Build-ButtonExpressions $Inp)
+# $Total = Find-ButtonTargets -Debug (Build-ButtonExpressions $Inp)
+$Total = Find-ButtonTargets (Build-ButtonExpressions $Inp)
 Write-Output $Total
