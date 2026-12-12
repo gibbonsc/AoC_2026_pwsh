@@ -1,4 +1,4 @@
-<# AoC 2026 Day 8 part 2 #>
+<# AoC 2026 Day 11 part 1 #>
 
 $RegexPlus = "^acc = acc \+ (-?\d+)( if acc ([><]) (-?\d+))?"
 $RegexLess = "^acc = (-?\d+) - acc( if acc ([><]) (-?\d+))?"
