@@ -35,7 +35,7 @@ Function Trace-DamageRepairTime {
         $PriorCount = $DamageCount
         for ($r = 0; $r -lt $Rows; $r++) {
             for ($c = 0; $c -lt $Cols; $c++) {
-                if ($Board[$r][$c] -ne '.' ) { continue }
+                if ($Board[$r][$c] -ne $Damage ) { continue }
                 $gAbove = (0 -lt $r) ? $Board[$r - 1][$c] : $Obstruction
                 $gLeft  = (0 -lt $c) ? $Board[$r][$c - 1] : $Obstruction
                 $gBelow = ($r -lt $Rows - 1) ? $Board[$r + 1][$c] : $Obstruction
